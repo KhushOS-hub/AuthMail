@@ -1,6 +1,3 @@
-import { configDotenv } from "dotenv"
-configDotenv({ path: "./.env" })
-
 import app from "./app.js"
 import { connectAuthDB } from "./auth/db/connect.js"
 

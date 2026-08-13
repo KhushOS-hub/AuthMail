@@ -13,6 +13,10 @@ export interface IUser extends Document {
     email: string
     isEmailVerified: boolean
 
+    role: "user" | "manager" | "admin" 
+    managerStatus: "pending" | "approved" | "rejected"
+    experience: string | null
+
     refreshToken?: string | null
     refreshTokenExpiry?: Date | null
 
@@ -84,6 +88,21 @@ const userSchema = new Schema<IUser>({
         default: false,
         required: true
     },
+
+    role: {
+        type: String,
+        enum: ["user", "manager", "admin"],
+        default: "user",
+        required: true
+    },
+    
+    managerStatus: {    
+    type: String,
+    enum: ["pending", "approved", "rejected"],
+    default: "pending"
+    },
+    
+    experience: { type: String, default: null },
 
     isloggedIn: {type: Boolean, default: false},
 
@@ -172,4 +191,10 @@ export interface LoginResponse {
     isEmailVerified: boolean
     lastLoginAt?: Date
     lastLoginIP?: string | null
+}
+
+export interface managerResponse extends UserResponse {
+    role: "user" | "manager" | "admin"
+    managerStatus: "pending" | "approved" | "rejected"
+    experience?: string | null
 }

@@ -5,10 +5,13 @@ import { validate } from "../middlewares/login.middleware.js";
 import { loginSchemaZod } from "../validators/login.validaton.js";
 import { forgotPasswordSchemaZod, resetPasswordSchemaZod } from "../validators/password.validation.js";
 import { forgotPassword, resetPassword } from "../controllers/password.controller.js";
+import { registerManager } from "../controllers/manager.controller.js";
+import { managerSchemaZod } from "../validators/manager.validation.js";
 
 const router = Router()
 
 router.route("/register").post(registerUser)
+router.route("/register/manager").post(validate(managerSchemaZod),registerManager)
 router.route("/login").post(validate(loginSchemaZod), loginUser)
 router.route("/logout").post(logout)
 router.route("/forgot-password").post(validate(forgotPasswordSchemaZod), forgotPassword)

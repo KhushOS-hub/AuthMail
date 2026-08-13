@@ -94,4 +94,25 @@ const forgotPasswordMailgen = (username: string, passwordReseteURL: string): Mai
     }
 }
 
-export { emailVerificationMailgen, forgotPasswordMailgen, sendEmail }
+const managerApprovalMailgen = (username: string, guide_id: any): Mailgen.Content => {
+
+    return {
+        body: {
+            name: username,
+            intro: "A new manager has applied for approval",
+            action: {
+                instructions: "Manager Details:",
+                button: {
+                    color: "#3894e0",
+                    text: "View Manager Details",
+                    link: guide_id
+                },
+            },
+            outro: "Please review the manager application and take appropriate action"
+        },
+    }
+
+}
+
+
+export { emailVerificationMailgen, forgotPasswordMailgen, managerApprovalMailgen, sendEmail }
