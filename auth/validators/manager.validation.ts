@@ -9,13 +9,18 @@ export const managerSchemaZod = z.object(
         experience: z.number()
             .min(0, "Experience cannot be negative")
             .max(100, "Experience too high")
-            .optional()
             .nullable(),
         email: z.email()
             .min(5, "Email too short")
             .max(255, "Email too long")
             .toLowerCase()
             .regex(/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/, "Invalid email format")
+            .trim(),
+        orgEmail: z.email()
+            .min(5, "Email too short")
+            .max(255, "Email too long")
+            .toLowerCase()
+            .regex(/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)+$/, "Enter your valid organisation email")
             .trim(),
     }
 )

@@ -5,7 +5,7 @@ import { validate } from "../middlewares/login.middleware.js";
 import { loginSchemaZod } from "../validators/login.validaton.js";
 import { forgotPasswordSchemaZod, resetPasswordSchemaZod } from "../validators/password.validation.js";
 import { forgotPassword, resetPassword } from "../controllers/password.controller.js";
-import { registerManager } from "../controllers/manager.controller.js";
+import { getPendingManagers, registerManager } from "../controllers/manager.controller.js";
 import { managerSchemaZod } from "../validators/manager.validation.js";
 
 const router = Router()
@@ -18,5 +18,12 @@ router.route("/forgot-password").post(validate(forgotPasswordSchemaZod), forgotP
 router.route("/reset-password/:token").post(validate(resetPasswordSchemaZod), resetPassword)
 router.post("/send-verification-email", validate(forgotPasswordSchemaZod), sendEmailVerify);
 router.get("/verify-email/:token", verifyEmail);
+
+//Protected Routes
+import {authenticate, authorize} from "../middlewares/admin.middleware.js"
+import { approveManager } from "../controllers/admin.approve.controller.js";
+
+router.route("/admin/managers/pending").get(authenticate, authorize('admin'),getPendingManagers)
+router.route("/admin/approve/manager/:id").patch(authenticate, authorize('admin'),approveManager)
 
 export default router

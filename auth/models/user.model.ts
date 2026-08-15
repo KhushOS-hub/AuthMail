@@ -14,8 +14,10 @@ export interface IUser extends Document {
     isEmailVerified: boolean
 
     role: "user" | "manager" | "admin" 
+    orgEmail: string
     managerStatus: "pending" | "approved" | "rejected"
     experience: string | null
+    organisationName: string | null
 
     refreshToken?: string | null
     refreshTokenExpiry?: Date | null
@@ -95,6 +97,16 @@ const userSchema = new Schema<IUser>({
         default: "user",
         required: true
     },
+
+    orgEmail:{
+        type: String,
+        default: undefined
+    },
+
+    organisationName: {
+        type: String,
+        trim:true,
+    },
     
     managerStatus: {    
     type: String,
@@ -141,7 +153,8 @@ userSchema.methods.generateAccessToken = function (): string {
         {
             _id: this._id,
             email: this.email,
-            username: this.username
+            username: this.username,
+            role: this.role
         },
         process.env.ACCESS_TOKEN_SECRET as string,
         {
@@ -197,4 +210,6 @@ export interface managerResponse extends UserResponse {
     role: "user" | "manager" | "admin"
     managerStatus: "pending" | "approved" | "rejected"
     experience?: string | null
+    organisationName?: string | null
+    orgEmail: string
 }

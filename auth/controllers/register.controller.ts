@@ -40,18 +40,18 @@ const registerUser = asyncHandler(async (req: Request, res: Response) => {
     const { hashedToken, unhashedToken, tokenExpiry } = user.generateTemporaryToken()
 
     user.emailVerificationToken = hashedToken,
-        user.emailVerificationTokenExpiry = tokenExpiry
+    user.emailVerificationTokenExpiry = tokenExpiry
 
     await user.save({ validateBeforeSave: false })
 
-    await sendEmail({
+    /*await sendEmail({
         email: user?.email,
         subject: "Please verify your email",
         mailgenContent: emailVerificationMailgen(
             user.username,
             `${req.protocol}://${req.get("host")}/api/v1/users/verify-email/${unhashedToken}`
         )
-    })
+    })*/
 
     const userResponse: UserResponse = {
         id: user._id.toString(),

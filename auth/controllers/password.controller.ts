@@ -73,7 +73,7 @@ const resetPassword = asyncHandler(async (req: Request, res: Response) => {
     if (!token) throw new ApiError(404, "Invalid Request")
     if (!newPassword) throw new ApiError(404, "Please enter the new password")
 
-    const hashedToken = crypto.createHash("sha-256").update(token).digest("hex")
+    const hashedToken = crypto.createHash("sha256").update(token).digest("hex")
     const users = await User.findOne({
         passwordResetToken: hashedToken,
         passwordResetTokenExpiry: { $gt: Date.now() }

@@ -8,8 +8,8 @@ import { managerApprovalMailgen, sendEmail } from "../utils/mail.js"
 
 
 const registerManager = asyncHandler(async (req: Request, res: Response) => {
-    
-    const {email, experience} = req.body
+
+    const { email, experience, organisationName, orgEmail } = req.body
 
     // else update the existing user to guide role
 
@@ -22,6 +22,8 @@ const registerManager = asyncHandler(async (req: Request, res: Response) => {
         {
             $set: {
                 experience,
+                organisationName,
+                orgEmail,
                 managerStatus: "pending"
             }
         },
@@ -47,7 +49,7 @@ const registerManager = asyncHandler(async (req: Request, res: Response) => {
             subject: "Manager Application Submitted - Demo",
             mailgenContent: managerApprovalMailgen(
                 user.username,
-                managerId
+                managerId,
             )
         });
 
@@ -64,7 +66,9 @@ const registerManager = asyncHandler(async (req: Request, res: Response) => {
         email: user.email,
         role: user.role,
         managerStatus: user.managerStatus,
-        experience: user.experience
+        experience: user.experience,
+        organisationName: user.organisationName,
+        orgEmail: user.orgEmail
 
     }
     res
@@ -76,4 +80,46 @@ const registerManager = asyncHandler(async (req: Request, res: Response) => {
         )
 })
 
-export { registerManager }
+const getPendingManagers = asyncHandler(async (req: Request, res: Response) => {
+    const pendingManagers = await User.aggregate(
+        [
+            {
+                $match: {
+                    managerStatus: 'pending'
+                },
+            },
+            {
+                $project: {
+                    _id: 1,
+                    username: 1,
+                    firstName: 1,
+                    lastName: 1,
+                    email: 1,
+                    orgEmail: 1,
+                    organisationName: 1,
+                    experience: 1,
+                    managerStatus: 1,
+                    createdAt: 1
+                }
+            },
+            {
+                $sort: {
+                    createdAt: -1
+                }
+            }
+        ]
+    )
+
+    res
+        .status(200)
+        .json(
+            new ApiResponse(
+                200,
+                pendingManagers,
+                "Pending manager applications fetched successfully",
+                true
+            )
+        )
+})
+
+export { registerManager, getPendingManagers }
